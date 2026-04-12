@@ -1,0 +1,35 @@
+{
+  "name": "cctweaks",
+  "version": "1.0.0",
+  "description": "Customization toolkit for Claude Code — status line stats, skins, sounds, image previews, analytics, and more",
+  "type": "module",
+  "bin": {
+    "ccTweaks": "./bin/ccTweaks.js"
+  },
+  "main": "./src/index.js",
+  "files": [
+    "bin/",
+    "src/"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "statusline",
+    "status-line",
+    "cli",
+    "customization",
+    "themes",
+    "skins"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": ""
+  }
+}

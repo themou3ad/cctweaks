@@ -1,0 +1,202 @@
+# ccTweaks
+
+Customization toolkit for [Claude Code](https://docs.anthropic.com/en/docs/claude-code). Status line stats, skins, notification sounds, image previews, session analytics, and more.
+
+Zero dependencies. Pure Node.js.
+
+## Install
+
+```bash
+npm install -g cctweaks
+```
+
+## Quick Start
+
+```bash
+# Configure your CLI to use ccTweaks
+ccTweaks setup
+
+# Pick a skin
+ccTweaks skin list
+ccTweaks skin apply neon
+
+# Enable notification sounds
+ccTweaks sound on
+
+# Restart your session — done.
+```
+
+## Status Line
+
+ccTweaks displays real-time session stats below the input bar:
+
+```
+Opus 4.6 │ ████░░░░░░ 42% (96K/200K) │ $0.34 │ 12m 30s │ 84Kin/12Kout │ 8 turns
+```
+
+### Stats displayed
+
+| Stat | Description |
+|------|-------------|
+| Model | Current model name |
+| Context | Visual bar + percentage + exact tokens used/total |
+| Cost | Session cost in USD |
+| Duration | Time since session start |
+| Tokens | Input/output token breakdown |
+| Turns | Number of conversation turns |
+| Rate limit | Warning when API rate limit > 80% |
+| Monitor | Warning when context exceeds threshold |
+
+Configure which stats to show:
+
+```bash
+ccTweaks config set stats '["model","context","cost","duration"]'
+```
+
+## Skins
+
+Four built-in skins, fully customizable:
+
+**default** — Colorful with visual progress bar
+```
+Opus 4.6 │ ████░░░░░░ 42% (96K/200K) │ $0.34 │ 12m 30s │ 84Kin/12Kout │ 8 turns
+```
+
+**minimal** — Compact, dimmed
+```
+opus4.6 · ctx:42% · $0.34 · 12m 30s · 8t
+```
+
+**neon** — Vibrant with emojis
+```
+▐ ✦ Opus 4.6 ┃ ●●●●○○○○○○ 42% 96K/200K ┃ 💰 $0.34 ┃ ⏱ 12m 30s ┃ 84K↑ 12K↓ ┃ ↻ 8 ▌
+```
+
+**powerline** — Powerline-style segments (requires Nerd Font)
+```
+ Opus 4.6  42% 96K/200K  $0.34  12m 30s  84K↑12K↓  8t 
+```
+
+### Skin commands
+
+```bash
+ccTweaks skin list              # Preview all skins
+ccTweaks skin apply <name>      # Set active skin
+ccTweaks skin create <name>     # Create custom skin template
+ccTweaks skin export <name>     # Export as JSON
+ccTweaks skin import <file>     # Import from JSON
+```
+
+## Sounds
+
+Notification sounds via hooks. Plays macOS system sounds when:
+
+| Event | Trigger | Default sound |
+|-------|---------|---------------|
+| Task complete | A task finishes | Ping |
+| Question | A question is asked | Glass |
+| Notification | A notification fires | Bottle |
+
+```bash
+ccTweaks sound on                      # Enable all sounds
+ccTweaks sound off                     # Disable
+ccTweaks sound set task-complete Hero  # Change sound
+ccTweaks sound test                    # Preview all sounds
+ccTweaks sound list                    # List available sounds
+```
+
+## Image Preview
+
+Display inline image thumbnails when image files are read. Supports iTerm2, Kitty, and WezTerm terminals.
+
+```bash
+ccTweaks images on    # Enable
+ccTweaks images off   # Disable
+```
+
+## Analytics
+
+View session history, costs, and usage across all your projects.
+
+```bash
+ccTweaks analytics history    # Cost per day (last 7 days)
+ccTweaks analytics cost       # Cost by project
+ccTweaks analytics session    # Recent sessions
+```
+
+## Context Monitor
+
+Automatic warnings in the status line when context usage exceeds thresholds:
+
+- **70%** — yellow warning
+- **85%** — red alert suggesting `/compact`
+
+```bash
+ccTweaks config set monitor.warnAt 60
+ccTweaks config set monitor.criticalAt 80
+```
+
+## MOTD
+
+Custom message displayed at the start of each session.
+
+```bash
+ccTweaks motd set "Good {{day}}! Working on {{project}}"
+ccTweaks motd show
+ccTweaks motd clear
+```
+
+Available variables: `{{date}}`, `{{time}}`, `{{day}}`, `{{project}}`, `{{model}}`, `{{version}}`
+
+## Export
+
+Export session data for external analysis.
+
+```bash
+ccTweaks export json    # Full session data as JSON
+ccTweaks export csv     # Session history as CSV
+```
+
+## Configuration
+
+Config file: `~/.config/ccTweaks/config.json`
+
+```bash
+ccTweaks config get              # Show full config
+ccTweaks config get skin         # Get specific key
+ccTweaks config set skin neon    # Set value
+ccTweaks config reset            # Reset to defaults
+ccTweaks config path             # Show config file path
+```
+
+### Default config
+
+```json
+{
+  "skin": "default",
+  "stats": ["model", "context", "cost", "duration", "tokens", "turns", "rateLimit"],
+  "sounds": {
+    "enabled": false,
+    "events": {
+      "task-complete": "Ping",
+      "question": "Glass",
+      "notification": "Bottle"
+    },
+    "volume": 0.3
+  },
+  "images": { "enabled": false, "maxWidth": 40 },
+  "monitor": { "warnAt": 70, "criticalAt": 85 },
+  "motd": { "enabled": false, "template": "" }
+}
+```
+
+## Requirements
+
+- Node.js >= 18
+- macOS for sounds (uses `afplay`), Linux supported via `paplay`/`aplay`
+- iTerm2, Kitty, or WezTerm for image preview
+- Nerd Font for powerline skin
+
+## License
+
+MIT
