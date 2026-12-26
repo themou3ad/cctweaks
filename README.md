@@ -1,13 +1,19 @@
 # ccTweaks
 
-Customization toolkit for [Claude Code](https://docs.anthropic.com/en/docs/claude-code). Status line stats, skins, notification sounds, image previews, session analytics, and more.
+Customization toolkit for [Claude Code](https://docs.anthropic.com/en/docs/claude-code). Status line stats, skins, notification sounds, session analytics, and more.
 
 Zero dependencies. Pure Node.js.
 
 ## Install
 
+Not published on npm: install from a clone of this repository. Full guide, in
+French: [INSTALL.md](INSTALL.md).
+
 ```bash
-npm install -g cctweaks
+git clone git@github.com:themou3ad/cctweaks.git
+cd cctweaks
+npm install -g .
+ccTweaks setup
 ```
 
 ## Quick Start
@@ -39,11 +45,11 @@ Opus 4.6 │ ████░░░░░░ 42% (96K/200K) │ $0.34 │ 12m 30s
 | Stat | Description |
 |------|-------------|
 | Model | Current model name |
-| Context | Visual bar + percentage + exact tokens used/total |
-| Cost | Session cost in USD |
+| Context | Visual bar + percentage + exact tokens used/total; the percentage counts the auto-compact buffer (`autoCompactBufferPct`) as used |
+| Cost | Session cost in USD, as estimated by Claude Code from token prices (not your actual bill on a subscription) |
 | Duration | Time since session start |
 | Tokens | Input/output token breakdown |
-| Turns | Number of conversation turns |
+| Turns | Prompts sent in the session (tool results and notices Claude Code injects are not counted) |
 | Rate limit | Warning when API rate limit > 80% |
 | Monitor | Warning when context exceeds threshold |
 
