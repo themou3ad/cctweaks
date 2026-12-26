@@ -9,15 +9,13 @@ statistiques sur toutes tes sessions. Aucune dépendance : seulement Node.js.
 
 - Claude Code installé (en ligne de commande ou dans un IDE).
 - Node.js 18 ou plus récent : `node --version`.
-- Un accès à ce dépôt GitHub (il est privé : demande à être ajouté comme
-  collaborateur).
 - Facultatif : une Nerd Font dans ton terminal pour le thème `powerline` ;
   macOS (`afplay`) ou Linux (`paplay`/`aplay`) pour les sons.
 
 ## 1. Récupérer et installer
 
 ```bash
-git clone git@github.com:themou3ad/cctweaks.git
+git clone https://github.com/themou3ad/cctweaks.git
 cd cctweaks
 npm install -g .
 ```

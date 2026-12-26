@@ -10,7 +10,7 @@ Not published on npm: install from a clone of this repository. Full guide, in
 French: [INSTALL.md](INSTALL.md).
 
 ```bash
-git clone git@github.com:themou3ad/cctweaks.git
+git clone https://github.com/themou3ad/cctweaks.git
 cd cctweaks
 npm install -g .
 ccTweaks setup
