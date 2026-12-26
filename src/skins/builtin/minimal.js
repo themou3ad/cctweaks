@@ -10,6 +10,16 @@ export const minimalSkin = {
     return wrap(short, ANSI.dim);
   },
 
+  folder(stats) {
+    if (!stats.currentDir) return '';
+    return wrap(stats.currentDir, ANSI.dim);
+  },
+
+  branch(stats) {
+    if (!stats.branch) return '';
+    return wrap(`@${stats.branch}`, ANSI.dim);
+  },
+
   context(stats) {
     return wrap(`ctx:${stats.contextUsedPct}%`, ANSI.dim);
   },

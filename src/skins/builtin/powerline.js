@@ -18,6 +18,16 @@ export const powerlineSkin = {
     return segment(stats.modelName, ANSI.brightWhite, ANSI.bgBlue, ANSI.bgBlack);
   },
 
+  folder(stats) {
+    if (!stats.currentDir) return '';
+    return segment(stats.currentDir, ANSI.brightWhite, ANSI.bg256(238), ANSI.bgBlack);
+  },
+
+  branch(stats) {
+    if (!stats.branch) return '';
+    return segment(`\uE0A0 ${stats.branch}`, ANSI.black, ANSI.bgGreen, ANSI.bgBlack);
+  },
+
   context(stats) {
     const pct = stats.contextUsedPct;
     const used = formatTokens(stats.currentInputTokens + stats.currentOutputTokens);

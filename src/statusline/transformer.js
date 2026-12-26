@@ -1,5 +1,6 @@
 import { basename } from 'node:path';
 import { countTurns } from './transcript.js';
+import { gitBranch } from './git.js';
 
 const AUTO_COMPACT_BUFFER_PCT = 16.5;
 
@@ -41,6 +42,8 @@ export async function transform(raw, options = {}) {
     sessionId: raw?.session_id ?? '',
     projectDir: ws.project_dir ? basename(ws.project_dir) : '',
     currentDir: ws.current_dir ? basename(ws.current_dir) : '',
+    currentDirPath: ws.current_dir ?? raw?.cwd ?? '',
+    branch: null,
 
     rateLimit5h: rl.five_hour ? {
       usedPct: Math.round(rl.five_hour.used_percentage ?? 0),
@@ -53,6 +56,9 @@ export async function transform(raw, options = {}) {
 
     version: raw?.version ?? '',
   };
+
+  if (!stats.currentDir && stats.currentDirPath) stats.currentDir = basename(stats.currentDirPath);
+  if (options.branch) stats.branch = gitBranch(stats.currentDirPath);
 
   if (options.countTurns && stats.transcriptPath) {
     stats.turns = await countTurns(stats.transcriptPath);

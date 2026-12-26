@@ -9,6 +9,16 @@ export const defaultSkin = {
     return wrap(stats.modelName, ANSI.bold, ANSI.cyan);
   },
 
+  folder(stats) {
+    if (!stats.currentDir) return '';
+    return wrap(`\u{1F4C1} ${stats.currentDir}`, ANSI.brightWhite);
+  },
+
+  branch(stats) {
+    if (!stats.branch) return '';
+    return wrap(`\u2387 ${stats.branch}`, ANSI.green);
+  },
+
   context(stats) {
     const bar = colorBar(stats.contextUsedPct, 10);
     const pct = colorByThreshold(stats.contextUsedPct, `${stats.contextUsedPct}%`);

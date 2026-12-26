@@ -1,6 +1,6 @@
 export const DEFAULTS = {
   skin: 'default',
-  stats: ['model', 'context', 'cost', 'duration', 'tokens', 'turns', 'rateLimit'],
+  stats: ['model', 'folder', 'branch', 'context', 'cost', 'duration', 'tokens', 'turns', 'rateLimit'],
   barWidth: 10,
   stdinTimeoutMs: 3000,
   autoCompactBufferPct: 16.5,

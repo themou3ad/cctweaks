@@ -9,6 +9,16 @@ export const neonSkin = {
     return wrap(`\u2726 ${stats.modelName}`, ANSI.bold, ANSI.pink);
   },
 
+  folder(stats) {
+    if (!stats.currentDir) return '';
+    return wrap(`\u25A3 ${stats.currentDir}`, ANSI.brightCyan);
+  },
+
+  branch(stats) {
+    if (!stats.branch) return '';
+    return wrap(`\u2387 ${stats.branch}`, ANSI.lime);
+  },
+
   context(stats) {
     const pct = stats.contextUsedPct;
     const bar = buildBar(pct, 10, '\u25CF', '\u25CB');

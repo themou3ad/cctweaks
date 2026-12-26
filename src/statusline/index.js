@@ -24,7 +24,10 @@ export async function runStatusLine({ stdin, stdout, skin: skinOverride, stats: 
     ? runChainedCommand(config.chain, raw)
     : Promise.resolve('');
 
-  const stats = await transform(raw, { countTurns: enabledStats.includes('turns') });
+  const stats = await transform(raw, {
+    countTurns: enabledStats.includes('turns'),
+    branch: enabledStats.includes('branch'),
+  });
   const segments = format(stats, skin, enabledStats);
 
   // Add context warning if threshold exceeded
