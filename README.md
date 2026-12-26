@@ -37,7 +37,7 @@ ccTweaks sound on
 ccTweaks displays real-time session stats below the input bar:
 
 ```
-Opus 4.6 │ ████░░░░░░ 42% (96K/200K) │ $0.34 │ 12m 30s │ 84Kin/12Kout │ 8 turns
+Opus 4.6 │ 📁 my-app │ ⎇ main │ ████░░░░░░ 42% (96K/200K) │ $0.34 │ 12m 30s │ 84Kin/12Kout │ 8 turns
 ```
 
 ### Stats displayed
@@ -45,6 +45,8 @@ Opus 4.6 │ ████░░░░░░ 42% (96K/200K) │ $0.34 │ 12m 30s
 | Stat | Description |
 |------|-------------|
 | Model | Current model name |
+| Folder | Name of the current directory |
+| Branch | Current git branch (short commit id when detached; hidden outside a repository), read from `.git/HEAD` without running git |
 | Context | Visual bar + percentage + exact tokens used/total; the percentage counts the auto-compact buffer (`autoCompactBufferPct`) as used |
 | Cost | Session cost in USD, as estimated by Claude Code from token prices (not your actual bill on a subscription) |
 | Duration | Time since session start |
@@ -171,7 +173,7 @@ ccTweaks config path             # Show config file path
 ```json
 {
   "skin": "default",
-  "stats": ["model", "context", "cost", "duration", "tokens", "turns", "rateLimit"],
+  "stats": ["model", "folder", "branch", "context", "cost", "duration", "tokens", "turns", "rateLimit"],
   "sounds": {
     "enabled": false,
     "events": {

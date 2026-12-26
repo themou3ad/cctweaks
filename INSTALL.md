@@ -1,7 +1,7 @@
 # Installer ccTweaks
 
 ccTweaks remplace la barre d'état de Claude Code par une ligne de statistiques
-de la session : modèle, contexte utilisé, coût estimé, durée, tokens, nombre de
+de la session : modèle, dossier et branche git, contexte utilisé, coût estimé, durée, tokens, nombre de
 tours. Il ajoute aussi des thèmes, des sons de notification et des
 statistiques sur toutes tes sessions. Aucune dépendance : seulement Node.js.
 
@@ -52,7 +52,7 @@ Ce que fait `setup` :
 Relance Claude Code : la barre apparaît sous la zone de saisie, par exemple :
 
 ```
-Opus 5.5 │ ████░░░░░░ 42% (96K/200K) │ $0.34 │ 12m 30s │ 84Kin/12Kout │ 8 turns
+Opus 5.5 │ 📁 mon-projet │ ⎇ main │ ████░░░░░░ 42% (96K/200K) │ $0.34 │ 12m 30s │ 84Kin/12Kout │ 8 turns
 ```
 
 ## 3. Personnaliser (facultatif)
