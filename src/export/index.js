@@ -17,7 +17,6 @@ export async function handleExportCommand(args) {
           project: s.project,
           date: s.date,
           turns: s.turns,
-          costUsd: s.costUsd,
           totalInputTokens: s.totalInputTokens,
           totalOutputTokens: s.totalOutputTokens,
           durationMs: s.durationMs,
@@ -28,13 +27,12 @@ export async function handleExportCommand(args) {
     }
 
     case 'csv': {
-      console.log('date,project,turns,cost_usd,input_tokens,output_tokens,duration_ms');
+      console.log('date,project,turns,input_tokens,output_tokens,duration_ms');
       for (const s of sessions) {
         const row = [
           s.date || '',
-          `"${s.project}"`,
+          `"${String(s.project).replace(/"/g, '""')}"`,
           s.turns,
-          s.costUsd.toFixed(4),
           s.totalInputTokens,
           s.totalOutputTokens,
           s.durationMs,

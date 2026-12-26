@@ -1,11 +1,10 @@
 import { ANSI, wrap } from '../shared/ansi.js';
-import { getSkin, listSkins, hasSkin } from './registry.js';
+import { getSkin, listSkins, hasSkin, isValidSkinName, customSkinsDir } from './registry.js';
 import { loadConfig, setConfig, getConfigPath } from '../config/index.js';
 import { readJSON, writeJSON, fileExists } from '../shared/fs.js';
 import { join } from 'node:path';
-import { homedir } from 'node:os';
 
-const CUSTOM_SKINS_DIR = join(homedir(), '.config', 'ccTweaks', 'skins');
+const NAME_RULE = 'letters, digits, - and _ only';
 
 // Mock stats for skin preview
 const PREVIEW_STATS = {
@@ -30,6 +29,7 @@ const PREVIEW_STATS = {
   sessionId: 'preview',
   projectDir: 'my-project',
   currentDir: 'my-project',
+  branch: 'main',
   rateLimit5h: { usedPct: 42, resetsAt: null },
   rateLimit7d: { usedPct: 18, resetsAt: null },
   version: '1.0.0',
@@ -38,13 +38,14 @@ const PREVIEW_STATS = {
 export async function skinList() {
   const config = await loadConfig();
   const skins = listSkins();
-  const stats = ['model', 'context', 'cost', 'duration', 'tokens', 'turns', 'rateLimit'];
+  const stats = ['model', 'folder', 'branch', 'context', 'cost', 'duration', 'tokens', 'turns', 'rateLimit'];
 
   console.log(wrap('\nAvailable skins:\n', ANSI.bold));
 
   for (const skin of skins) {
     const active = skin.name === config.skin ? wrap(' (active)', ANSI.green) : '';
-    console.log(wrap(`  ${skin.name}`, ANSI.bold, ANSI.cyan) + active);
+    const kind = skin.custom ? wrap(' (custom)', ANSI.dim) : '';
+    console.log(wrap(`  ${skin.name}`, ANSI.bold, ANSI.cyan) + kind + active);
 
     // Render preview
     const parts = stats
@@ -69,7 +70,11 @@ export async function skinApply(name) {
 }
 
 export async function skinCreate(name) {
-  const templatePath = join(CUSTOM_SKINS_DIR, `${name}.json`);
+  if (!isValidSkinName(name) || hasSkin(name)) {
+    console.error(wrap(`Invalid or taken skin name "${name}" (${NAME_RULE}).`, ANSI.red));
+    process.exit(1);
+  }
+  const templatePath = join(customSkinsDir(), `${name}.json`);
   if (fileExists(templatePath)) {
     console.error(wrap(`Skin "${name}" already exists at ${templatePath}`, ANSI.red));
     process.exit(1);
@@ -83,7 +88,7 @@ export async function skinCreate(name) {
 
   await writeJSON(templatePath, template);
   console.log(wrap(`Skin template created at ${templatePath}`, ANSI.green));
-  console.log(wrap('Edit the file to customize your skin.', ANSI.dim));
+  console.log(wrap('Edit its "separator", then: ccTweaks skin apply ' + name, ANSI.dim));
 }
 
 export async function skinExport(name) {
@@ -97,12 +102,19 @@ export async function skinExport(name) {
 
 export async function skinImport(filePath) {
   const data = await readJSON(filePath);
-  if (!data || !data.name) {
-    console.error(wrap('Invalid skin file. Must contain at least a "name" field.', ANSI.red));
+  if (!data || !isValidSkinName(data.name)) {
+    console.error(wrap(`Invalid skin file: it needs a "name" made of ${NAME_RULE}.`, ANSI.red));
     process.exit(1);
   }
-  const destPath = join(CUSTOM_SKINS_DIR, `${data.name}.json`);
-  await writeJSON(destPath, data);
+  if (hasSkin(data.name) && !getSkin(data.name).custom) {
+    console.error(wrap(`"${data.name}" is a built-in skin name.`, ANSI.red));
+    process.exit(1);
+  }
+  // Only the fields a custom skin uses are copied
+  const skin = { name: data.name, separator: typeof data.separator === 'string' ? data.separator : ' \u2502 ' };
+  if (typeof data.description === 'string') skin.description = data.description;
+  const destPath = join(customSkinsDir(), `${data.name}.json`);
+  await writeJSON(destPath, skin);
   console.log(wrap(`Skin "${data.name}" imported to ${destPath}`, ANSI.green));
 }
 

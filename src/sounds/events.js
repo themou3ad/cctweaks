@@ -6,7 +6,8 @@ export const SOUND_EVENTS = {
     defaultSound: 'Ping',
   },
   'question': {
-    hook: 'PostToolUse',
+    // Before the tool runs, so the sound plays when the question is asked
+    hook: 'PreToolUse',
     matcher: 'AskUserQuestion',
     description: 'When Claude asks you a question',
     defaultSound: 'Glass',

@@ -7,7 +7,7 @@ export function aggregateByDay(sessions) {
       date: session.date,
       sessions: 0,
       turns: 0,
-      costUsd: 0,
+      totalTokens: 0,
       totalInputTokens: 0,
       totalOutputTokens: 0,
       durationMs: 0,
@@ -15,7 +15,7 @@ export function aggregateByDay(sessions) {
 
     existing.sessions++;
     existing.turns += session.turns;
-    existing.costUsd += session.costUsd;
+    existing.totalTokens += session.totalTokens;
     existing.totalInputTokens += session.totalInputTokens;
     existing.totalOutputTokens += session.totalOutputTokens;
     existing.durationMs += session.durationMs;
@@ -35,21 +35,21 @@ export function aggregateByProject(sessions) {
       project: key,
       sessions: 0,
       turns: 0,
-      costUsd: 0,
+      totalTokens: 0,
       totalInputTokens: 0,
       totalOutputTokens: 0,
     };
 
     existing.sessions++;
     existing.turns += session.turns;
-    existing.costUsd += session.costUsd;
+    existing.totalTokens += session.totalTokens;
     existing.totalInputTokens += session.totalInputTokens;
     existing.totalOutputTokens += session.totalOutputTokens;
 
     byProject.set(key, existing);
   }
 
-  return [...byProject.values()].sort((a, b) => b.costUsd - a.costUsd);
+  return [...byProject.values()].sort((a, b) => b.totalTokens - a.totalTokens);
 }
 
 export function aggregateTotals(sessions) {
@@ -57,11 +57,11 @@ export function aggregateTotals(sessions) {
     (acc, s) => ({
       sessions: acc.sessions + 1,
       turns: acc.turns + s.turns,
-      costUsd: acc.costUsd + s.costUsd,
+      totalTokens: acc.totalTokens + s.totalTokens,
       totalInputTokens: acc.totalInputTokens + s.totalInputTokens,
       totalOutputTokens: acc.totalOutputTokens + s.totalOutputTokens,
       durationMs: acc.durationMs + s.durationMs,
     }),
-    { sessions: 0, turns: 0, costUsd: 0, totalInputTokens: 0, totalOutputTokens: 0, durationMs: 0 },
+    { sessions: 0, turns: 0, totalTokens: 0, totalInputTokens: 0, totalOutputTokens: 0, durationMs: 0 },
   );
 }

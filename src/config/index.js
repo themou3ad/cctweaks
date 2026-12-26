@@ -1,6 +1,6 @@
 import { join } from 'node:path';
 import { homedir } from 'node:os';
-import { readJSON, writeJSON } from '../shared/fs.js';
+import { readJSON, readJSONStrict, writeJSON } from '../shared/fs.js';
 import { DEFAULTS } from './defaults.js';
 
 const CONFIG_PATH = join(homedir(), '.config', 'ccTweaks', 'config.json');
@@ -36,7 +36,8 @@ export async function getConfig(key) {
 }
 
 export async function setConfig(key, value) {
-  const fileConfig = (await readJSON(CONFIG_PATH)) || {};
+  // Strict: an invalid config.json must not be replaced by a single key.
+  const fileConfig = (await readJSONStrict(CONFIG_PATH)) || {};
   const keys = key.split('.');
   let target = fileConfig;
   for (let i = 0; i < keys.length - 1; i++) {

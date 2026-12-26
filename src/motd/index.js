@@ -4,7 +4,13 @@ import { updateSettings } from '../shared/claude.js';
 import { renderTemplate, getTemplateVars } from './templates.js';
 import { parseStdin } from '../statusline/parser.js';
 
-const HOOK_TAG = 'ccTweaks-motd';
+const HOOK_TAG = 'ccTweaks-motd'; // only in entries written by older versions
+const MOTD_COMMAND = 'ccTweaks _motd';
+
+function isMotdHook(entry) {
+  return entry?._tag === HOOK_TAG
+    || (Array.isArray(entry?.hooks) && entry.hooks.some((h) => h?.command === MOTD_COMMAND));
+}
 
 export async function handleMotd() {
   const config = await loadConfig();
@@ -47,17 +53,14 @@ export async function handleMotdCommand(args) {
       await updateSettings((settings) => {
         settings.hooks = settings.hooks || {};
         settings.hooks.SessionStart = settings.hooks.SessionStart || [];
-        settings.hooks.SessionStart = settings.hooks.SessionStart.filter(
-          (h) => h._tag !== HOOK_TAG
-        );
+        settings.hooks.SessionStart = settings.hooks.SessionStart.filter((h) => !isMotdHook(h));
         settings.hooks.SessionStart.push({
           matcher: '*',
           hooks: [{
             type: 'command',
-            command: 'ccTweaks _motd',
+            command: MOTD_COMMAND,
             timeout: 3,
           }],
-          _tag: HOOK_TAG,
         });
       });
 
@@ -74,9 +77,7 @@ export async function handleMotdCommand(args) {
       await setConfig('motd.template', '');
       await updateSettings((settings) => {
         if (!settings.hooks?.SessionStart) return;
-        settings.hooks.SessionStart = settings.hooks.SessionStart.filter(
-          (h) => h._tag !== HOOK_TAG
-        );
+        settings.hooks.SessionStart = settings.hooks.SessionStart.filter((h) => !isMotdHook(h));
         if (settings.hooks.SessionStart.length === 0) delete settings.hooks.SessionStart;
         if (Object.keys(settings.hooks).length === 0) delete settings.hooks;
       });

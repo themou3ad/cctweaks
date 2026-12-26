@@ -1,7 +1,15 @@
 import { readSettings, updateSettings } from '../shared/claude.js';
 import { SOUND_EVENTS } from './events.js';
 
-const HOOK_TAG = 'ccTweaks-sound';
+const HOOK_TAG = 'ccTweaks-sound'; // only in entries written by older versions
+const COMMAND_PREFIX = 'ccTweaks _play ';
+
+// Our entries are recognized by their command: Claude Code's settings have no
+// field for a tag of our own.
+export function isSoundHook(entry) {
+  return entry?._tag === HOOK_TAG
+    || (Array.isArray(entry?.hooks) && entry.hooks.some((h) => typeof h?.command === 'string' && h.command.startsWith(COMMAND_PREFIX)));
+}
 
 function buildHookEntry(event) {
   const eventDef = SOUND_EVENTS[event];
@@ -9,10 +17,9 @@ function buildHookEntry(event) {
     matcher: eventDef.matcher,
     hooks: [{
       type: 'command',
-      command: `ccTweaks _play ${event}`,
+      command: `${COMMAND_PREFIX}${event}`,
       timeout: 5,
     }],
-    _tag: HOOK_TAG,
   };
 }
 
@@ -20,14 +27,20 @@ export async function installSoundHooks(scope = 'global') {
   await updateSettings((settings) => {
     settings.hooks = settings.hooks || {};
 
+    // Ours first leave every event, in case one moved to another hook
+    for (const hookEvent of Object.keys(settings.hooks)) {
+      if (Array.isArray(settings.hooks[hookEvent])) {
+        settings.hooks[hookEvent] = settings.hooks[hookEvent].filter((h) => !isSoundHook(h));
+        if (settings.hooks[hookEvent].length === 0) delete settings.hooks[hookEvent];
+      }
+    }
+
     for (const [event, def] of Object.entries(SOUND_EVENTS)) {
       const hookEvent = def.hook;
       settings.hooks[hookEvent] = settings.hooks[hookEvent] || [];
 
       // Remove existing ccTweaks hooks for this event
-      settings.hooks[hookEvent] = settings.hooks[hookEvent].filter(
-        (h) => h._tag !== HOOK_TAG
-      );
+      settings.hooks[hookEvent] = settings.hooks[hookEvent].filter((h) => !isSoundHook(h));
 
       // Add fresh hook
       settings.hooks[hookEvent].push(buildHookEntry(event));
@@ -40,9 +53,8 @@ export async function removeSoundHooks(scope = 'global') {
     if (!settings.hooks) return;
 
     for (const hookEvent of Object.keys(settings.hooks)) {
-      settings.hooks[hookEvent] = settings.hooks[hookEvent].filter(
-        (h) => h._tag !== HOOK_TAG
-      );
+      if (!Array.isArray(settings.hooks[hookEvent])) continue;
+      settings.hooks[hookEvent] = settings.hooks[hookEvent].filter((h) => !isSoundHook(h));
       if (settings.hooks[hookEvent].length === 0) {
         delete settings.hooks[hookEvent];
       }
@@ -57,6 +69,6 @@ export async function areSoundHooksInstalled(scope = 'global') {
   const settings = await readSettings(scope);
   if (!settings.hooks) return false;
   return Object.values(settings.hooks).some((entries) =>
-    entries.some((h) => h._tag === HOOK_TAG)
+    Array.isArray(entries) && entries.some(isSoundHook)
   );
 }

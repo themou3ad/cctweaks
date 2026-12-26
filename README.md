@@ -63,7 +63,7 @@ ccTweaks config set stats '["model","context","cost","duration"]'
 
 ## Skins
 
-Four built-in skins, fully customizable:
+Four built-in skins, plus your own (see below):
 
 **default** — Colorful with visual progress bar
 ```
@@ -90,10 +90,13 @@ opus4.6 · ctx:42% · $0.34 · 12m 30s · 8t
 ```bash
 ccTweaks skin list              # Preview all skins
 ccTweaks skin apply <name>      # Set active skin
-ccTweaks skin create <name>     # Create custom skin template
-ccTweaks skin export <name>     # Export as JSON
-ccTweaks skin import <file>     # Import from JSON
+ccTweaks skin create <name>     # Create a custom skin in ~/.config/ccTweaks/skins/<name>.json
+ccTweaks skin export <name>     # Print a skin as JSON
+ccTweaks skin import <file>     # Import a JSON skin
 ```
+
+A custom skin is the default skin with its own `separator` (the only field a
+JSON skin carries). Skin names are letters, digits, `-` and `_` only.
 
 ## Sounds
 
@@ -115,11 +118,13 @@ ccTweaks sound list                    # List available sounds
 
 ## Analytics
 
-View session history, costs, and usage across all your projects.
+Session history and usage across all your projects, read from the transcripts
+Claude Code keeps in `~/.claude/projects/`. Transcripts hold tokens, not cost:
+the cost is only known live, in the status line.
 
 ```bash
-ccTweaks analytics history    # Cost per day (last 7 days)
-ccTweaks analytics cost       # Cost by project
+ccTweaks analytics history    # Tokens per day (last 7 days) and totals
+ccTweaks analytics projects   # Tokens by project (also: analytics cost)
 ccTweaks analytics session    # Recent sessions
 ```
 
@@ -187,6 +192,17 @@ ccTweaks config path             # Show config file path
   "motd": { "enabled": false, "template": "" }
 }
 ```
+
+## Safety
+
+- ccTweaks only edits Claude Code's `settings.json` for `setup`, `sound on|off`
+  and `motd set|clear`. Every other key is kept, the previous file is saved as
+  `settings.json.cctweaks-backup`, and an unreadable or invalid file is never
+  overwritten: the command stops and says why.
+- `setup --project` does not chain a project's existing status line (it may
+  come from a repository you just cloned): use `--force` to replace it.
+- No network access. The status line and the hooks never break Claude Code:
+  on any error they print nothing.
 
 ## Requirements
 

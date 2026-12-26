@@ -62,7 +62,7 @@ ccTweaks skin list                  # thèmes disponibles
 ccTweaks skin apply neon            # en choisir un
 ccTweaks sound on                   # sons à la fin d'une tâche, à une question
 ccTweaks config set stats '["model","context","cost","duration"]'   # statistiques affichées
-ccTweaks analytics                  # historique de tes sessions
+ccTweaks analytics                  # historique de tes sessions (en tokens : le coût n'est pas dans les transcripts)
 ccTweaks config path                # où est la config (~/.config/ccTweaks/config.json)
 ```
 
@@ -86,13 +86,28 @@ npm install -g .     # inutile si tu as utilisé npm link
 
 ## Désinstaller
 
+D'abord retirer les hooks que ccTweaks a ajoutés, sinon Claude Code continuera
+d'appeler une commande qui n'existe plus :
+
 ```bash
+ccTweaks sound off     # si tu avais activé les sons
+ccTweaks motd clear    # si tu avais mis un message d'accueil
 npm uninstall -g cctweaks
 ```
 
 Puis retire le bloc `statusLine` de `~/.claude/settings.json` (ou remets ton
 ancienne commande, gardée dans `chain` de `~/.config/ccTweaks/config.json`), et
 supprime `~/.config/ccTweaks` si tu ne veux pas garder la config.
+
+## Ce que ccTweaks modifie
+
+- `~/.claude/settings.json` (ou `.claude/settings.json` du projet), seulement
+  avec `setup`, `sound on|off` et `motd set|clear`. Le reste du fichier est
+  gardé, l'ancienne version est copiée dans `settings.json.cctweaks-backup`, et
+  un fichier illisible ou au JSON invalide n'est jamais réécrit : la commande
+  s'arrête et dit pourquoi.
+- Sa propre config, `~/.config/ccTweaks/`.
+- Rien d'autre, et aucun accès réseau.
 
 ## En cas de problème
 

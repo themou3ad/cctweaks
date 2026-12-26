@@ -1,5 +1,5 @@
 import { ANSI, wrap } from '../shared/ansi.js';
-import { formatCost, formatTokens, formatDuration } from '../shared/format.js';
+import { formatTokens, formatDuration } from '../shared/format.js';
 
 const MAX_BAR_WIDTH = 30;
 
@@ -35,13 +35,13 @@ export function renderSummary(totals) {
   console.log(wrap('\nSummary\n', ANSI.bold));
   console.log(`  Sessions:  ${wrap(String(totals.sessions), ANSI.cyan)}`);
   console.log(`  Turns:     ${wrap(String(totals.turns), ANSI.cyan)}`);
-  console.log(`  Cost:      ${wrap(formatCost(totals.costUsd), ANSI.brightYellow)}`);
   console.log(`  Tokens:    ${wrap(formatTokens(totals.totalInputTokens), ANSI.dim)}in / ${wrap(formatTokens(totals.totalOutputTokens), ANSI.dim)}out`);
   console.log(`  Duration:  ${wrap(formatDuration(totals.durationMs), ANSI.brightBlue)}`);
 
   if (totals.sessions > 0) {
-    const avg = totals.costUsd / totals.sessions;
-    console.log(`  Avg/sess:  ${wrap(formatCost(avg), ANSI.dim)}`);
+    const avg = totals.totalTokens / totals.sessions;
+    console.log(`  Avg/sess:  ${wrap(formatTokens(avg), ANSI.dim)} tokens`);
   }
+  console.log(wrap('  Cost is not stored in transcripts: see the live status line.', ANSI.dim));
   console.log('');
 }

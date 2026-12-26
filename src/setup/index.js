@@ -15,6 +15,16 @@ export async function runSetup(flags = {}) {
     return;
   }
 
+  // A project's own status line is not promoted to the global chain, which
+  // runs in every session: it may come from a repository you just cloned.
+  if (existingCommand && scope === 'project' && !flags.force) {
+    console.log(wrap('\nThis project already has a statusLine:', ANSI.yellow));
+    console.log(`    ${wrap(existingCommand, ANSI.dim)}`);
+    console.log('  Not changed. Use --force to replace it with ccTweaks (it will not be chained).');
+    console.log(`  Settings: ${settingsPath}\n`);
+    return;
+  }
+
   // Existing statusLine from something else
   if (existingCommand && !flags.force) {
     // Save the existing command as a chain, then replace with ccTweaks
