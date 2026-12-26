@@ -4,6 +4,7 @@ export const DEFAULTS = {
   barWidth: 10,
   stdinTimeoutMs: 3000,
   autoCompactBufferPct: 16.5,
+  chain: null, // previous statusLine command to run alongside ccTweaks
   sounds: {
     enabled: false,
     events: {
@@ -13,10 +14,7 @@ export const DEFAULTS = {
     },
     volume: 0.3,
   },
-  images: {
-    enabled: false,
-    maxWidth: 40,
-  },
+
   monitor: {
     warnAt: 70,
     criticalAt: 85,

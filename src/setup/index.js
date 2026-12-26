@@ -1,18 +1,45 @@
 import { ANSI, wrap } from '../shared/ansi.js';
 import { readSettings, updateSettings, getSettingsPath } from '../shared/claude.js';
+import { setConfig } from '../config/index.js';
 
 export async function runSetup(flags = {}) {
   const scope = flags.project ? 'project' : 'global';
   const settingsPath = getSettingsPath(scope);
   const current = await readSettings(scope);
+  const existingCommand = current.statusLine?.command;
 
-  // Check for existing statusLine
-  if (current.statusLine && !flags.force) {
-    console.log(wrap('\nExisting statusLine config found:', ANSI.yellow));
-    console.log(`  command: ${current.statusLine.command}`);
-    console.log(wrap('\nUse --force to overwrite, or manually edit:', ANSI.dim));
-    console.log(`  ${settingsPath}\n`);
+  // Already configured with ccTweaks
+  if (existingCommand === 'ccTweaks') {
+    console.log(wrap('\nccTweaks is already configured!', ANSI.green));
+    console.log(`  Settings: ${settingsPath}`);
     return;
+  }
+
+  // Existing statusLine from something else
+  if (existingCommand && !flags.force) {
+    // Save the existing command as a chain, then replace with ccTweaks
+    await setConfig('chain', existingCommand);
+
+    await updateSettings((settings) => {
+      settings.statusLine = {
+        type: 'command',
+        command: 'ccTweaks',
+      };
+    }, scope);
+
+    console.log(wrap('\nccTweaks configured!', ANSI.bold, ANSI.green));
+    console.log(`\n  Previous statusLine saved and chained:`);
+    console.log(`    ${wrap(existingCommand, ANSI.dim)}`);
+    console.log(`\n  Both will run together — previous output on top, ccTweaks below.`);
+    console.log(`  Settings: ${settingsPath}`);
+    console.log(wrap('\n  Restart Claude Code to see it.\n', ANSI.dim));
+    return;
+  }
+
+  // No existing statusLine, or --force
+  if (flags.force && existingCommand) {
+    // Force = replace without chaining
+    await setConfig('chain', null);
   }
 
   await updateSettings((settings) => {
@@ -22,7 +49,7 @@ export async function runSetup(flags = {}) {
     };
   }, scope);
 
-  console.log(wrap('\nccTweaks configured successfully!', ANSI.bold, ANSI.green));
+  console.log(wrap('\nccTweaks configured!', ANSI.bold, ANSI.green));
   console.log(`\n  Settings: ${settingsPath}`);
   console.log(`  StatusLine: ${wrap('ccTweaks', ANSI.cyan)}`);
   console.log(wrap('\n  Restart Claude Code to see the status line.\n', ANSI.dim));

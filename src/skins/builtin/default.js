@@ -12,7 +12,7 @@ export const defaultSkin = {
   context(stats) {
     const bar = colorBar(stats.contextUsedPct, 10);
     const pct = colorByThreshold(stats.contextUsedPct, `${stats.contextUsedPct}%`);
-    const used = formatTokens(stats.totalInputTokens + stats.totalOutputTokens);
+    const used = formatTokens(stats.currentInputTokens + stats.currentOutputTokens);
     const total = formatTokens(stats.contextWindowSize);
     const detail = wrap(`(${used}/${total})`, ANSI.dim);
 

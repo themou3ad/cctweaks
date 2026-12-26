@@ -14,10 +14,7 @@ export async function route(argv) {
     const { handlePlay } = await import('../sounds/index.js');
     return handlePlay(subArgs[0]);
   }
-  if (command === '_preview-image') {
-    const { handlePreviewImage } = await import('../images/index.js');
-    return handlePreviewImage();
-  }
+
   if (command === '_motd') {
     const { handleMotd } = await import('../motd/index.js');
     return handleMotd();
@@ -39,10 +36,7 @@ export async function route(argv) {
       const { handleAnalyticsCommand } = await import('../analytics/index.js');
       return handleAnalyticsCommand(subArgs);
     }
-    case 'images': {
-      const { handleImagesCommand } = await import('../images/index.js');
-      return handleImagesCommand(subArgs);
-    }
+
     case 'monitor': {
       const { handleMonitorCommand } = await import('../monitor/index.js');
       return handleMonitorCommand();

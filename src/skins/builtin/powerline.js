@@ -20,7 +20,7 @@ export const powerlineSkin = {
 
   context(stats) {
     const pct = stats.contextUsedPct;
-    const used = formatTokens(stats.totalInputTokens + stats.totalOutputTokens);
+    const used = formatTokens(stats.currentInputTokens + stats.currentOutputTokens);
     const total = formatTokens(stats.contextWindowSize);
     let bg;
     if (pct < 50) bg = ANSI.bgGreen;

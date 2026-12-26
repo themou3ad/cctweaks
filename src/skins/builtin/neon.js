@@ -18,7 +18,7 @@ export const neonSkin = {
     else if (pct < 85) color = ANSI.orange;
     else color = ANSI.brightRed;
 
-    const used = formatTokens(stats.totalInputTokens + stats.totalOutputTokens);
+    const used = formatTokens(stats.currentInputTokens + stats.currentOutputTokens);
     const total = formatTokens(stats.contextWindowSize);
     return `${color}${bar} ${pct}%${ANSI.reset} ${ANSI.fg256(240)}${used}/${total}${ANSI.reset}`;
   },

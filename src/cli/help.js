@@ -10,7 +10,6 @@ ${wrap('Usage:', ANSI.bold)}
   ccTweaks skin <command> [name]        Manage skins/themes
   ccTweaks sound <command> [args]       Manage notification sounds
   ccTweaks analytics [type]             View session analytics
-  ccTweaks images <on|off>              Toggle image preview in terminal
   ccTweaks monitor                      Show context monitor
   ccTweaks motd <command> [text]        Manage message of the day
   ccTweaks export <json|csv>            Export session stats

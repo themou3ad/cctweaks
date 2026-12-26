@@ -105,15 +105,6 @@ ccTweaks sound test                    # Preview all sounds
 ccTweaks sound list                    # List available sounds
 ```
 
-## Image Preview
-
-Display inline image thumbnails when image files are read. Supports iTerm2, Kitty, and WezTerm terminals.
-
-```bash
-ccTweaks images on    # Enable
-ccTweaks images off   # Disable
-```
-
 ## Analytics
 
 View session history, costs, and usage across all your projects.
@@ -184,7 +175,6 @@ ccTweaks config path             # Show config file path
     },
     "volume": 0.3
   },
-  "images": { "enabled": false, "maxWidth": 40 },
   "monitor": { "warnAt": 70, "criticalAt": 85 },
   "motd": { "enabled": false, "template": "" }
 }
@@ -194,7 +184,6 @@ ccTweaks config path             # Show config file path
 
 - Node.js >= 18
 - macOS for sounds (uses `afplay`), Linux supported via `paplay`/`aplay`
-- iTerm2, Kitty, or WezTerm for image preview
 - Nerd Font for powerline skin
 
 ## License
